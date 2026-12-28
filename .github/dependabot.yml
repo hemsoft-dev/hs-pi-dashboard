@@ -8,6 +8,7 @@ updates:
       time: "04:00"
       timezone: America/New_York
   # Dependabot retains SHA pins and updates same-line version comments.
+  # codeql-action/init and analyze must stay on the same version.
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -15,3 +16,11 @@ updates:
       day: monday
       time: "04:00"
       timezone: America/New_York
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
+      codeql-action-security:
+        applies-to: security-updates
+        patterns:
+          - "github/codeql-action*"
