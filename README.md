@@ -746,9 +746,11 @@ those elements, colors or layers change.
 ### Platform checks
 
 CI builds, vets, staticchecks and tests natively on Windows, Linux and macOS
-arm64. Linux runs the full Go suite with the race detector, including its
-process-verification tests. Every platform also runs pinned govulncheck v1.9.0
-on its native source configuration; reachable vulnerabilities fail CI. Package
+arm64. Pull request workflows cancel superseded runs for the same pull request;
+pushes to `main` keep in-progress runs. Linux runs the full Go suite with the
+race detector, including its process-verification tests. Every platform also
+runs pinned govulncheck v1.9.0 on its native source configuration; reachable
+vulnerabilities fail CI. Package
 execution is serialized with `-p 1` to keep bounded collector tests from competing
 with other test binaries. Go formatting, Node renderer tests, Python deployment
 tests and `deadcode -test ./...` run once on Linux. Including test roots
@@ -1066,7 +1068,8 @@ a documented false-positive or test-only reason.
 Actions weekly on Mondays at 04:00 US Eastern. Action updates retain full commit
 SHA pins and same-line `# vX.Y.Z` comments, which
 [the action pin guard](scripts/check-action-pins.sh) verifies against upstream
-tags. Update PRs must pass the existing CI and review gates before merge.
+tags. CodeQL action updates are grouped so `init` and `analyze` stay on the
+same version. Update PRs must pass the existing CI and review gates before merge.
 
 [CodeQL](.github/workflows/codeql.yml) analyzes the Go, JavaScript/TypeScript,
 Python and GitHub Actions code on every pull request and every push to `main`
